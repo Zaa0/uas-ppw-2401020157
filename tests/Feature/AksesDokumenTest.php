@@ -59,6 +59,34 @@ class AksesDokumenTest extends TestCase
         $this->assertDatabaseHas('dokumens', ['nomor' => 'DK003']);
     }
 
+    public function test_form_edit_memakai_update_dan_bukan_store(): void
+    {
+        $this->actingAs($this->akun('admin'));
+        $kategori = $this->kategori();
+        $dokumen = \App\Models\Dokumen::create([
+            'nomor' => 'DK003',
+            'judul' => 'SOP Peminjaman',
+            'kategori_id' => $kategori->id,
+        ]);
+
+        $this->get('/dokumen/'.$dokumen->id.'/edit')
+            ->assertOk()
+            ->assertSee('Ubah Dokumen')
+            ->assertSee('method="POST"', false)
+            ->assertSee('name="_method" value="PUT"', false);
+
+        $this->put('/dokumen/'.$dokumen->id, [
+            'nomor' => 'DK003',
+            'judul' => 'SOP Peminjaman Revisi',
+            'kategori_id' => $kategori->id,
+        ])->assertRedirect('/dokumen');
+
+        $this->assertDatabaseHas('dokumens', [
+            'id' => $dokumen->id,
+            'judul' => 'SOP Peminjaman Revisi',
+        ]);
+    }
+
     public function test_nomor_dokumen_duplikat_ditolak(): void
     {
         $this->actingAs($this->akun('admin'));

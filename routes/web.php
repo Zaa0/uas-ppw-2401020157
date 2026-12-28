@@ -14,6 +14,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/dokumen', [DokumenController::class, 'index'])->name('dokumen.index');
 
     Route::middleware('can:kelola-dokumen')->group(function (): void {
-        Route::resource('dokumen', DokumenController::class)->except(['index', 'show']);
+        Route::resource('dokumen', DokumenController::class)
+            ->parameters(['dokumen' => 'dokumen'])
+            ->except(['index', 'show']);
     });
 });

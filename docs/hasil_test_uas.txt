@@ -1,0 +1,14 @@
+Perintah: php artisan test --filter=AksesDokumenTest
+
+Hasil pengujian terakhir:
+- 5 tests passed
+- 10 assertions
+
+Skenario yang diuji:
+1. Tamu diarahkan ke login.
+2. Pembaca dapat melihat daftar dokumen.
+3. Pembaca ditolak pada form tulis.
+4. Admin dapat menyimpan dokumen.
+5. Nomor dokumen duplikat ditolak.
+
+Catatan: Jalankan ulang perintah sebelum demonstrasi dan tampilkan hasil aktualnya.
